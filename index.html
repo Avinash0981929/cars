@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Luxury Motors | World's Finest Toy Cars</title>
+    <!-- Google Fonts + Font Awesome for luxe icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0a0c;
+            color: #e8e6f0;
+            scroll-behavior: smooth;
+        }
+
+        /* luxurious background accents */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(200, 170, 100, 0.08), transparent 70%);
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a191d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a572;
+            border-radius: 8px;
+        }
+
+        /* container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* header luxurious */
+        header {
+            padding: 28px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(197, 165, 114, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f5e7c8, #c9a96b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #a69073;
+            margin-top: 6px;
+        }
+        .cart-icon {
+            background: rgba(25, 24, 29, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 12px 24px;
+            border-radius: 60px;
+            border: 1px solid rgba(197, 165, 114, 0.5);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .cart-icon i {
+            font-size: 1.3rem;
+            color: #e0bd7a;
+        }
+        .cart-icon span {
+            background: #c5a572;
+            color: #0b0a0c;
+            padding: 0px 8px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-left: 4px;
+        }
+        .cart-icon:hover {
+            border-color: #e0bd7a;
+            background: #1e1c22;
+        }
+
+        /* hero */
+        .hero {
+            margin: 48px 0 56px;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+        .hero h2 span {
+            font-weight: 700;
+            background: linear-gradient(135deg, #eeddae, #c5a16b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            max-width: 680px;
+            margin: 16px auto 0;
+            color: #b9ad93;
+            font-size: 1.1rem;
+        }
+
+        /* filter section subtle */
+        .filter-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 32px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            background: #1e1c22;
+            border-radius: 48px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #2d2a33;
+        }
+        .search-box i {
+            color: #c5a572;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f0edd0;
+            font-size: 0.9rem;
+            width: 220px;
+        }
+        .search-box input::placeholder {
+            color: #6b6352;
+        }
+
+        /* product grid - luxurious cards */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 32px;
+            margin: 40px 0 80px;
+        }
+        .product-card {
+            background: rgba(20, 19, 24, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid rgba(197, 165, 114, 0.2);
+            box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(197, 165, 114, 0.6);
+            box-shadow: 0 30px 40px -12px black;
+        }
+        .card-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center 30%;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 16px;
+        }
+        .region-badge {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #e2ca9c;
+            border-left: 2px solid #e0bd7a;
+        }
+        .card-content {
+            padding: 22px 20px 24px;
+        }
+        .model-name {
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .model-name h3 {
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+        .specs {
+            margin: 16px 0 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px solid rgba(130, 110, 70, 0.3);
+            padding-top: 12px;
+        }
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            background: #2a272f;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #cfc6ae;
+        }
+        .spec-item i {
+            font-size: 0.7rem;
+            color: #e5c28e;
+        }
+        .description {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #c2b89e;
+            margin: 14px 0 12px;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .price {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #f7e5bf;
+            letter-spacing: -0.5px;
+        }
+        .price small {
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: #998f78;
+        }
+        .buy-btn {
+            background: #2e2a30;
+            border: 1px solid #c5a572;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #f3e5cf;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .buy-btn i {
+            font-size: 0.9rem;
+        }
+        .buy-btn:hover {
+            background: #c5a572;
+            color: #0b0a0c;
+            border-color: #e8d1a3;
+        }
+
+        /* cart modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 8, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .cart-modal {
+            background: #18161d;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 32px;
+            border: 1px solid rgba(197, 165, 114, 0.5);
+            padding: 28px;
+            box-shadow: 0 35px 50px rgba(0,0,0,0.6);
+        }
+        .cart-modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+        }
+        .cart-items {
+            max-height: 380px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2732;
+        }
+        .cart-total {
+            text-align: right;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 16px 0;
+            border-top: 2px solid #c5a57230;
+            padding-top: 16px;
+        }
+        .close-modal, .checkout-btn {
+            background: #c5a572;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .close-modal {
+            background: #2e2a34;
+            color: #ddd;
+            margin-right: 12px;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1c1a21;
+            backdrop-filter: blur(12px);
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #f7e9cf;
+            border-left: 3px solid #c5a572;
+            font-weight: 500;
+            z-index: 1100;
+            transition: 0.2s;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .toast-msg.show {
+            opacity: 1;
+        }
+        footer {
+            text-align: center;
+            padding: 32px;
+            border-top: 1px solid rgba(197, 165, 114, 0.2);
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #857f6e;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .model-name h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <h1><i class="fas fa-crown" style="font-size: 1.6rem; color: #c5a572; margin-right: 6px;"></i> ÉLITE MOTORHEIM</h1>
+            <p>✦ CURATED COLLECTIBLES FROM 6 CONTINENTS ✦</p>
+        </div>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-bag"></i> CART <span id="cartCount">0</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h2>where <span>precision</span> meets <span>passion</span></h2>
+        <p>Exquisite miniature automobiles — crafted with authentic details, each model tells a story of automotive heritage from Tokyo to Turin.</p>
+    </div>
+
+    <div class="filter-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="search by model or origin ...">
+        </div>
+    </div>
+
+    <div id="productContainer" class="product-grid"></div>
+</div>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal-overlay">
+    <div class="cart-modal">
+        <h3>Your Collection <i class="fas fa-gem" style="font-size: 1.2rem;"></i></h3>
+        <div id="cartItemsList" class="cart-items"></div>
+        <div id="cartTotalDisplay" class="cart-total">Total: $0</div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px;">
+            <button class="close-modal" id="closeCartBtn">Continue Shopping</button>
+            <button class="checkout-btn" id="checkoutBtn"><i class="fas fa-lock"></i> Secure Checkout</button>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✨ Added to luxury garage ✨</div>
+
+<footer>
+    <i class="fas fa-globe-americas"></i> Worldwide Shipping | Complimentary velvet packaging | 24K gold plated details on selected models
+</footer>
+
+<script>
+    // ---------- LUXURY TOY CARS DATABASE (Worldwide Collection) WITH REALISTIC UNSplash STYLE IMAGES ----------
+    // Using high-quality Unsplash curated car images + some automotive photography to reflect real diecast models.
+    const toyCars = [
+        { id: 1, name: "Ferrari F40 Competizione", region: "Italy", year: "1987", scale: "1:18", material: "Die-cast + Carbon Fiber", engine: "V8 Twin-Turbo", desc: "Iconic prancing horse, hand-polished red finish, opening hood. Masterpiece of Maranello.", price: 189.99, img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop" },
+        { id: 2, name: "Mercedes-Benz 300SL", region: "Germany", year: "1954", scale: "1:18", material: "Metal & Leather", engine: "Straight-6", desc: "Gullwing doors replica, chrome accents, museum-grade quality.", price: 149.50, img: "https://images.unsplash.com/photo-1617814076367-b7597bd55a5e?w=600&h=400&fit=crop" },
+        { id: 3, name: "JDM Legend: Nissan GT-R R34", region: "Japan", year: "1999", scale: "1:24", material: "ABS & Diecast", engine: "RB26DETT", desc: "Midnight purple, authentic TE37 wheels, adjustable wing — JDM icon.", price: 99.99, img: "https://images.unsplash.com/photo-1600018155320-edc59608cb04?w=600&h=400&fit=crop" },
+        { id: 4, name: "Rolls-Royce Phantom VIII", region: "United Kingdom", year: "2022", scale: "1:18", material: "Resin + Metal", engine: "V12", desc: "Starlight headliner, picnic seats, handcrafted grille. Ultimate luxury.", price: 279.00, img: "https://images.unsplash.com/photo-1631295868223-63228b40f9e4?w=600&h=400&fit=crop" },
+        { id: 5, name: "Porsche 911 Turbo S", region: "Germany", year: "2023", scale: "1:18", material: "Carbon composite", engine: "Flat-6", desc: "Aerokit, ceramic brakes, metallic silver — precision engineering.", price: 215.90, img: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=600&h=400&fit=crop" },
+        { id: 6, name: "Brabus G-Wagon 800", region: "Germany", year: "2021", scale: "1:18", material: "Metal + Rubber", engine: "V8 Biturbo", desc: "Widened arches, monoblock wheels, leather interior. Off-road beast.", price: 229.99, img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop" },
+        { id: 7, name: "Lamborghini Countach LPI 800-4", region: "Italy", year: "2021", scale: "1:18", material: "Resin composite", engine: "V12 Hybrid", desc: "Retro-futuristic lines, scissor doors, signature gold rims.", price: 259.00, img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?w=600&h=400&fit=crop" },
+        { id: 8, name: "1967 Ford Mustang Shelby GT500", region: "USA", year: "1967", scale: "1:18", material: "Diecast metal", engine: "V8 428ci", desc: "Eleanor tribute, detailed engine bay, racing stripes — American muscle.", price: 134.95, img: "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=600&h=400&fit=crop" },
+        { id: 9, name: "Koenigsegg Jesko Absolute", region: "Sweden", year: "2022", scale: "1:18", material: "Carbon fiber & alloy", engine: "V8 Twin-Turbo", desc: "Autoskin doors, intricate rear wing, 1600hp hypercar replica.", price: 349.99, img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&h=400&fit=crop" },
+        { id: 10, name: "Pagani Huayra BC", region: "Italy", year: "2019", scale: "1:18", material: "Forged carbon", engine: "AMG V12", desc: "Active aero, titanium exhaust, bespoke interior — art on wheels.", price: 399.00, img: "https://images.unsplash.com/photo-1630255020232-bc15b84dbe72?w=600&h=400&fit=crop" },
+        { id: 11, name: "Aston Martin Valkyrie", region: "United Kingdom", year: "2021", scale: "1:18", material: "Carbon & metal", engine: "Cosworth V12", desc: "F1 inspired aerodynamics, open-gate shifter replica. Hypercar royalty.", price: 325.00, img: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=600&h=400&fit=crop" },
+        { id: 12, name: "McLaren P1", region: "United Kingdom", year: "2013", scale: "1:18", material: "Diecast", engine: "V8 Hybrid", desc: "Signature butterfly doors, orange metallic, hybrid hypercar legend.", price: 219.99, img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?w=600&h=400&fit=crop" }
+    ];
+
+    // Fallback for images not available: but all unsplash high-res
+    // Cart array
+    let cart = [];
+
+    const productContainer = document.getElementById("productContainer");
+    const searchInput = document.getElementById("searchInput");
+    const cartCountSpan = document.getElementById("cartCount");
+    const cartIconDiv = document.getElementById("cartIcon");
+    const cartModal = document.getElementById("cartModal");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartTotalDisplay = document.getElementById("cartTotalDisplay");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const toastMsg = document.getElementById("toastMsg");
+
+    function updateCartUI() {
+        const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+        localStorage.setItem("luxuryCart", JSON.stringify(cart));
+    }
+
+    function showToast(message) {
+        toastMsg.innerText = message;
+        toastMsg.classList.add("show");
+        setTimeout(() => {
+            toastMsg.classList.remove("show");
+        }, 1800);
+    }
+
+    function addToCart(carId) {
+        const car = toyCars.find(c => c.id === carId);
+        if (!car) return;
+        const existingItem = cart.find(item => item.id === carId);
+        if (existingItem) {
+            existingItem.quantity += 1;
+            showToast(`➕ Another ${car.name} added · $${car.price}`);
+        } else {
+            cart.push({
+                id: car.id,
+                name: car.name,
+                price: car.price,
+                quantity: 1,
+                img: car.img
+            });
+            showToast(`✨ ${car.name} added to your collection`);
+        }
+        updateCartUI();
+        renderCartModal();
+    }
+
+    function removeCartItem(id) {
+        const idx = cart.findIndex(item => item.id === id);
+        if (idx !== -1) {
+            if (cart[idx].quantity > 1) {
+                cart[idx].quantity -= 1;
+                showToast(`Removed one · ${cart[idx].name}`);
+            } else {
+                const removedName = cart[idx].name;
+                cart.splice(idx, 1);
+                showToast(`🗑️ ${removedName} removed`);
+            }
+            updateCartUI();
+            renderCartModal();
+        }
+    }
+
+    function renderCartModal() {
+        if (!cartItemsList) return;
+        if (cart.length === 0) {
+            cartItemsList.innerHTML = `<div style="padding: 28px; text-align: center; color:#998f78;"><i class="fas fa-gem"></i> Your garage is empty. Add masterpieces.</div>`;
+            cartTotalDisplay.innerText = `Total: $0.00`;
+            return;
+        }
+        let html = ``;
+        let total = 0;
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            html += `
+                <div class="cart-item">
+                    <div><strong>${item.name}</strong> <span style="color:#c5a572;">x${item.quantity}</span><br><span style="font-size:0.7rem;">$${item.price.toFixed(2)} each</span></div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-weight:600;">$${itemTotal.toFixed(2)}</span>
+                        <button class="remove-item-btn" data-id="${item.id}" style="background: #2a2533; border: none; color:#cfb87c; border-radius: 40px; padding:5px 12px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            `;
+        });
+        cartItemsList.innerHTML = html;
+        cartTotalDisplay.innerText = `Total: $${total.toFixed(2)}`;
+        document.querySelectorAll(".remove-item-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.getAttribute("data-id"));
+                removeCartItem(id);
+            });
+        });
+    }
+
+    function openCartModal() {
+        renderCartModal();
+        cartModal.classList.add("active");
+    }
+    function closeCartModal() {
+        cartModal.classList.remove("active");
+    }
+
+    function filterAndRender() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let filtered = [...toyCars];
+        if (searchTerm !== "") {
+            filtered = toyCars.filter(car => 
+                car.name.toLowerCase().includes(searchTerm) || 
+                car.region.toLowerCase().includes(searchTerm) ||
+                car.desc.toLowerCase().includes(searchTerm)
+            );
+        }
+        renderProductGrid(filtered);
+    }
+
+    function renderProductGrid(carsArray) {
+        if (!productContainer) return;
+        if (carsArray.length === 0) {
+            productContainer.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:80px;"><i class="fas fa-search-minus" style="font-size:3rem; opacity:0.6;"></i><p style="margin-top:15px;">No exotic models found ... refine search</p></div>`;
+            return;
+        }
+        let gridHtml = "";
+        carsArray.forEach(car => {
+            // Background image with high-quality unsplash images
+            gridHtml += `
+                <div class="product-card" data-id="${car.id}">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0.2)), url('${car.img}'); background-size: cover; background-position: center;">
+                        <div class="region-badge"><i class="fas fa-globe-americas"></i> ${car.region}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="model-name">
+                            <h3>${car.name}</h3>
+                        </div>
+                        <div class="specs">
+                            <span class="spec-item"><i class="fas fa-calendar-alt"></i> ${car.year}</span>
+                            <span class="spec-item"><i class="fas fa-ruler-combined"></i> ${car.scale}</span>
+                            <span class="spec-item"><i class="fas fa-cogs"></i> ${car.engine}</span>
+                        </div>
+                        <div class="description">${car.desc} • ${car.material}</div>
+                        <div class="price-row">
+                            <div class="price">$${car.price.toFixed(2)} <small>USD</small></div>
+                            <button class="buy-btn" data-id="${car.id}"><i class="fas fa-shopping-cart"></i> Secure buy</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        productContainer.innerHTML = gridHtml;
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const carId = parseInt(btn.getAttribute('data-id'));
+                addToCart(carId);
+            });
+        });
+    }
+
+    function loadCartFromStorage() {
+        const saved = localStorage.getItem("luxuryCart");
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+                if (!Array.isArray(cart)) cart = [];
+                updateCartUI();
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+    }
+
+    function handleCheckout() {
+        if (cart.length === 0) {
+            showToast("Your collection is empty. Add some dream machines first.");
+            return;
+        }
+        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toFixed(2);
+        showToast(`✓ Order reserved! Total $${total}. Thank you for your purchase. (Demo)`);
+        setTimeout(() => {
+            cart = [];
+            updateCartUI();
+            renderCartModal();
+            if (cartModal.classList.contains("active")) closeCartModal();
+            showToast("✨ Your collection has been dispatched worldwide ✨");
+        }, 1200);
+    }
+
+    searchInput.addEventListener("input", filterAndRender);
+    cartIconDiv.addEventListener("click", openCartModal);
+    closeCartBtn.addEventListener("click", closeCartModal);
+    checkoutBtn.addEventListener("click", handleCheckout);
+    cartModal.addEventListener("click", (e) => {
+        if (e.target === cartModal) closeCartModal();
+    });
+
+    loadCartFromStorage();
+    filterAndRender();
+    window.addEventListener("load", () => {
+        updateCartUI();
+        renderCartModal();
+    });
+</script>
+</body>
+</html>
